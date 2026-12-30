@@ -73,6 +73,7 @@ def test_examples_parse(path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     assert cfg.backend is not None
     backends.get(cfg.backend, options=cfg.options(cfg.backend)).check_recipe(cfg)
 
+
 def test_unknown_pricing_key_is_an_error(tmp_path: Path) -> None:
     body = BASE + "pricing: {train_per_mtk: 1.0}\n"
     with pytest.raises(ConfigError, match=r"train_per_mtk"):
@@ -83,4 +84,3 @@ def test_partial_pricing_override_is_kept(tmp_path: Path) -> None:
     body = BASE + "pricing: {sample_per_mtok: 0.9}\n"
     cfg = config.load(write_config(tmp_path, body))
     assert cfg.pricing == {"sample_per_mtok": 0.9}
-
